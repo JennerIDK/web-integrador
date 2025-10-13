@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Datos iniciales (mock)
     let productos = [
         { codigo: 'PROD-001', nombre: 'Laptop Dell XPS 15', precio: 1200, cantidad: 50, stock: 'Disponible' },
         { codigo: 'PROD-002', nombre: 'Mouse Logitech MX Master', precio: 25, cantidad: 150, stock: 'Disponible' },
@@ -8,17 +9,21 @@ document.addEventListener('DOMContentLoaded', function () {
         { codigo: 'PROD-006', nombre: 'Logitech MX Brio Webcam 4K', precio: 90, cantidad: 5, stock: 'Agotado' },
     ];
 
+    // Elementos del DOM
     const productTableBody = document.getElementById('productTableBody');
     const modal = document.getElementById('product-modal');
     const form = document.getElementById('product-form');
     const modalTitle = document.getElementById('modal-title');
+    const openModalBtn = document.getElementById('openModalBtn');
 
+    // Inputs del formulario
     const inputCodigo = document.getElementById('product-code');
     const inputNombre = document.getElementById('product-name');
     const inputPrecio = document.getElementById('product-price');
     const inputCantidad = document.getElementById('product-quantity');
     const inputStock = document.getElementById('product-stock');
 
+    // 🔹 Renderiza la tabla
     function renderTable(data) {
         productTableBody.innerHTML = '';
         data.forEach(producto => {
@@ -44,11 +49,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     renderTable(productos);
 
+    // 🔹 Botones Editar / Eliminar
     productTableBody.addEventListener('click', (e) => {
         const button = e.target.closest('button');
         if (!button) return;
 
         const codigo = button.dataset.codigo;
+
         if (button.classList.contains('edit-btn')) {
             const producto = productos.find(p => p.codigo === codigo);
             if (producto) openModal(producto);
@@ -60,10 +67,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    document.getElementById('addListedProductBtn').addEventListener('click', () => {
+    // 🔹 Abrir modal (botón superior)
+    openModalBtn.addEventListener('click', () => {
         openModal();
     });
 
+    // 🔹 Función abrir modal
     function openModal(producto = null) {
         form.reset();
         if (producto) {
@@ -80,11 +89,13 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.classList.remove('hidden');
     }
 
+    // 🔹 Cerrar modal
     modal.querySelector('.close-btn').addEventListener('click', () => modal.classList.add('hidden'));
     window.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.add('hidden');
     });
 
+    // 🔹 Guardar producto (crear o editar)
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const newProduct = {
@@ -105,6 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
         renderTable(productos);
         modal.classList.add('hidden');
 
+        // 🔹 (Opcional) Enviar al backend
         fetch('/productos/agregar', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -122,7 +134,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    document.getElementById('searchButton').addEventListener('click', () => {
+    // 🔹 Búsqueda
+    document.getElementById('searchButton').addEventListener('click', (e) => {
+        e.preventDefault();
         const term = document.getElementById('searchInput').value.toLowerCase();
         const filtered = productos.filter(p =>
             p.nombre.toLowerCase().includes(term) || p.codigo.toLowerCase().includes(term)

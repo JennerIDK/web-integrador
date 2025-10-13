@@ -1,14 +1,24 @@
 package com.example.demo.Controller;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.demo.model.Producto;
+import com.example.demo.service.ProductService;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class MiControlador {
 
+    @Autowired
+    private ProductService productService;
+    
     // --- Login ---
     @GetMapping("/login")
     public String mostrarLogin() {
@@ -40,17 +50,38 @@ public class MiControlador {
     public String mostrarCatalogo() {
         return "catalogo";
     }
+    // --- Salidas ---
+    @GetMapping("/salidas")
+    public String mostrarSalidas() {
+        return "salidas";
+    }
 
     // --- Lista de Productos ---
     @GetMapping("/lista-productos")
-    public String mostrarListaProductos() {
+    public String mostrarListaProductos(Model model) {
+        List<Producto> listaProducto= productService.listProduct();
+        model.addAttribute("miListaProducto", listaProducto);
         return "lista-productos";
-    }
 
+    }
+    // --- Lista de Productos ---
+    @GetMapping("/buscar-productos")
+    public String buscarProductos(@RequestParam("query") String query,Model model) {
+        Producto buscarProducto= productService.buscarProducto(query);
+        model.addAttribute("miProducto", buscarProducto);
+        return "lista-productos";
+
+    }
     // --- Publicidad ---
     @GetMapping("/publicidad")
     public String mostrarPublicidad() {
         return "publicidad";
+    }
+    //
+    // --- Redes Sociales ---
+    @GetMapping("/redes-sociales")
+    public String mostrarRedesSociales() {
+        return "redes-sociales";
     }
 
     // --- Gestión de Usuarios ---
@@ -75,6 +106,7 @@ public class MiControlador {
     public String mostrarDireccion() {
         return "direccion";
     }
+
 
     @PostMapping("/contacto")
     public String procesarContacto(@RequestParam("name") String name,

@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #0077cc;
+    --light-bg: #f4f7f9;
+    --text-color: #333;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ======== SECCIÓN PRINCIPAL ======== */
+.salidas-section {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.salidas-section h2 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+/* ======= HEADER PRINCIPAL ======= */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.main-header h1 {
+    font-size: 1.6rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* ======= BOTONES DEL HEADER ======= */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Botón principal */
+.add-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #0077cc;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.add-button:hover {
+    background-color: #005fa3;
+    transform: translateY(-1px);
+}
+
+.add-button .material-icons {
+    font-size: 20px;
+}
+
+/* Usuario (parte derecha) */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: #555;
+}
+
+.user-info .material-icons {
+    color: #050505;
+}
+
+
+/* ======== ACCIONES ======== */
+.list-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    padding: 6px 10px;
+    width: 300px;
+}
+
+.search-box input {
+    border: none;
+    background: none;
+    outline: none;
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+/* ======== TABLA ======== */
+.salidas-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+.salidas-table th, 
+.salidas-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+}
+
+.salidas-table th {
+    background-color: #ecf0f1;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.salidas-table tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* ======== BOTÓN PRINCIPAL ======== */
+.add-button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 10px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    box-shadow: var(--box-shadow);
+    transition: background-color 0.3s ease;
+}
+
+.add-button:hover {
+    background-color: #005fa3;
+}
+
+/* ======== MODAL DE SALIDAS ======== */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(30, 30, 30, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    position: relative;
+    background-color: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--box-shadow);
+    transform: scale(1);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal-backdrop:not(.hidden) .modal-content {
+    animation: modalFadeIn 0.35s ease forwards;
+}
+
+@keyframes modalFadeIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#salida-modal-title {
+    text-align: center;
+    color: var(--accent-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* ======== FORMULARIO ======== */
+#salida-form .form-group {
+    margin-bottom: 18px;
+}
+
+#salida-form label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+#salida-form input[type="text"],
+#salida-form input[type="number"],
+#salida-form input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s;
+}
+
+#salida-form input:hover {
+    background-color: #f9f9f9;
+}
+
+#salida-form input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(0, 119, 204, 0.3);
+    outline: none;
+}
+
+#salida-form input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* ======== BOTONES DEL MODAL ======== */
+#saveSalidaBtn {
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#saveSalidaBtn:hover {
+    background-color: #005fa3;
+}
+
+#saveSalidaBtn:active {
+    transform: scale(0.97);
+}
+
+#cancelSalidaModalBtn {
+    background-color: #f0f0f0;
+    color: #333;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#cancelSalidaModalBtn:hover {
+    background-color: #e0e0e0;
+}
+
+#cancelSalidaModalBtn:active {
+    transform: scale(0.97);
+}
+
+/* ======== BOTÓN CIERRE (X) ======== */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+.modal-close .material-icons {
+    font-size: 24px;
+}
